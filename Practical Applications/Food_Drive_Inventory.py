@@ -1,27 +1,76 @@
-basket_items = ["Frozen Ham (50 Points)",
-    "Frozen Turkey (50 Points)",
-    "Canned Yams (5 Points)",
-    "Canned Corn (5 Points)",
-    "Canned Green beans (5 Points)",
-    "Canned Carrots (5 Points)",
-    "Canned Peas (5 Points)",
-    "Canned Fruit (5 Points)",
-    "Canned Pumpkin (5 Points)",
-    "Canned Milk (5 Points)",
-    "Instant Mashed Potatoes (8 Points)",
-    "Potatoes (5 Points)",
-    "Sugar (15 Points)",
-    "Flour (10 Points)",
-    "Cranberry Sauce (5 Points)",
-    "Pie Crust (8 Points)",
-    "Pie Filling, 0",
-    "Stuffing Mix, 0",
-    "Gravy Mix, 0",
-    "Bread mix, 0",
-    "Cookie Mix, 0",
-    "Cake Mix and Icing, 0",
-    "Cooking Oil, 0",
-    "Mac n Cheese, 0"]
+choice_M = 0
+options = ["0. View all Inventory", "1. Search Item", "2. Update Quantity", "3. Basket Calculator", "4. Top/Bottom-5", "5. Transaction Log", "6. Exit Program"]
 
-with open ("inventory.txt","w") as file:
-    file.write(basket_items)
+while choice_M != 6:
+    choice_M = 0
+    
+    print("What would you like to choose?")
+
+    for i in options:
+        print(i)
+
+    try:
+        choice_M = int(input("Choose 0-5 \n"))
+
+    except ValueError:
+        print("Choose a NUMBER")
+        continue
+
+    if choice_M == 0:
+        grand_total = []
+        total = 0
+        with open("inventory.txt","r") as file:
+
+            for line in file:
+
+                item_data = line.strip().split(",")
+
+                name = item_data[0]
+                quantity = int(item_data[1])
+                points = int(item_data[2])
+
+                print(f"{name} | Quantity: {quantity} | Points: {points} | Cumulative Points: {quantity * points}\n") 
+                grand_total.append ({quantity * points})
+
+        for i in grand_total:
+            i = int(next(iter(i)))
+            total += i
+            
+        print(f"the total points are: {total}")
+
+    elif choice_M == 1:
+        search_Item = input("What item are you looking for? ")
+        found = False
+        with open("inventory.txt","r") as file:
+        
+            for line in file:
+        
+                item_data = line.strip().split(",")
+        
+                name = item_data[0]
+                quantity = int(item_data[1])
+                points = int(item_data[2])
+
+                if search_Item.lower() == name.lower():
+                    
+                    print(f"{name} | Quantity: {quantity} | Points: {points} | Cumulative Points: {quantity * points}\n")
+
+                    found = True
+
+                    break
+
+                elif search_Item.lower() in name.lower():
+
+                    print(f"{name} | Quantity: {quantity} | Points: {points} | Cumulative Points: {quantity * points}\n")
+
+                    break
+
+            if found == False:
+                print("WHAT ARE YOU LOOKING FOR?")
+
+            
+                        
+        
+                    
+           
+
