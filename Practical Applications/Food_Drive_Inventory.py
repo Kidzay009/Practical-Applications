@@ -68,7 +68,22 @@ while choice_M != 6:
             if found == False:
                 print("WHAT ARE YOU LOOKING FOR?")
 
-            
+    elif choice_M == 2:
+        inventory_Temp = []
+        choice_In = input("Which Item would you like to change?")
+        with open("inventory.txt","r") as file:
+                    
+            for line in file:
+                    
+                item_data = line.strip().split(",")
+                    
+                name = item_data[0]
+                quantity = int(item_data[1])
+                points = int(item_data[2])
+
+                inventory_Temp.append(item_data)
+
+        print(inventory_Temp)
                         
         
                     
